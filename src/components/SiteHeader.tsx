@@ -9,14 +9,15 @@ export function SiteHeader({ theme, onToggleTheme }: SiteHeaderProps) {
   const resumeUrl = import.meta.env.BASE_URL + "assets/resume.pdf";
   return (
     <header className="site-header">
-      <a className="brand" href="#top" aria-label="Divya Ammulu, home">
-        <span className="brand-mark">D<span>.</span></span>
-        <span className="brand-name">DIVYA AMMULU</span>
+      <a className="brand" href="#top" aria-label="R. Divya, home">
+        <span className="brand-mark">R<span>.</span></span>
+        <span className="brand-name">R. DIVYA</span>
       </a>
       <nav className="main-nav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
-        <a href="#approach">Approach</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
       </nav>
       <div className="header-actions">

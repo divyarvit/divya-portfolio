@@ -16,7 +16,7 @@ export function SystemMap() {
       </svg>
       <div className="map-core">
         <span className="map-core__ring" />
-        <span className="map-core__initials">D</span>
+        <span className="map-core__initials">R</span>
         <span className="map-core__caption">BUILD WITH INTENT</span>
       </div>
       <a className="map-node map-node--ai" href="#projects"><span className="map-node__symbol">✳</span><span>AI</span></a>
@@ -24,7 +24,7 @@ export function SystemMap() {
       <a className="map-node map-node--systems" href="#projects"><span className="map-node__symbol">◫</span><span>SYSTEMS</span></a>
       <a className="map-node map-node--product" href="#projects"><span className="map-node__symbol">↗</span><span>PRODUCT</span></a>
       <div className="map-coordinate map-coordinate--top">VIT · SOFTWARE ENGINEERING</div>
-      <div className="map-coordinate map-coordinate--bottom">01 / 04 · CONNECTED DISCIPLINES</div>
+      <div className="map-coordinate map-coordinate--bottom">11 REPOS · CONNECTED DISCIPLINES</div>
     </div>
   );
 }

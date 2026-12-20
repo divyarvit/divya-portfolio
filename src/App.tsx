@@ -5,21 +5,21 @@ import { SiteHeader } from "./components/SiteHeader";
 import { SiteFooter } from "./components/SiteFooter";
 import {
   AboutSection,
-  ApproachSection,
   ContactSection,
-  CredentialsSection,
+  ExperienceSection,
   ProjectsSection,
+  SkillsSection,
   type ProjectFilter,
 } from "./components/Sections";
 
-const filters: ProjectFilter[] = ["All", "AI", "ML", "Full-stack"];
+const filters: ProjectFilter[] = ["All", "AI", "ML", "Full-stack", "Backend"];
 type Theme = "dark" | "light";
 
 function App() {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("All");
   const [theme, setTheme] = useState<Theme>(() => {
     if (typeof window === "undefined") return "dark";
-    return window.localStorage.getItem("divya-portfolio-theme") === "light" ? "light" : "dark";
+    return window.localStorage.getItem("rdivya-portfolio-theme") === "light" ? "light" : "dark";
   });
 
   const visibleProjects = useMemo(
@@ -29,7 +29,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    window.localStorage.setItem("divya-portfolio-theme", theme);
+    window.localStorage.setItem("rdivya-portfolio-theme", theme);
   }, [theme]);
 
   useEffect(() => {
@@ -75,8 +75,8 @@ function App() {
           projects={visibleProjects}
           onFilterChange={setActiveFilter}
         />
-        <ApproachSection />
-        <CredentialsSection />
+        <SkillsSection />
+        <ExperienceSection />
         <ContactSection />
       </main>
       <SiteFooter />
