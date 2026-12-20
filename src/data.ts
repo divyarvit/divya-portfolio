@@ -205,9 +205,9 @@ export const skillGroups = [
 ];
 
 export const certificates = [
-  { title: "Azure AI Fundamentals", issuer: "Microsoft · AI-900", file: "certificates/azure-ai-certificate.pdf" },
-  { title: "Exploratory Data Analysis", issuer: "Infosys Springboard", file: "certificates/infosys-certificate.pdf" },
-  { title: "Data Analytics Job Simulation", issuer: "Deloitte · Forage", file: "certificates/deloitte-data-analytics.pdf" },
-  { title: "Java Programming", issuer: "Java certification", file: "certificates/java-certificate.pdf" },
+  { title: "Data Analytics Job Simulation", issuer: "Deloitte · Forage · Virtual experience", date: "28 Apr 2025", mark: "D", file: "certificates/deloitte-data-analytics.pdf" },
+  { title: "Exploratory Data Analysis", issuer: "Infosys Springboard · Course completion", date: "09 Oct 2024", mark: "IX", file: "certificates/infosys-certificate.pdf" },
+  { title: "Azure AI Fundamentals · AI-900", issuer: "Microsoft Certified", date: "24 Jul 2024", mark: "AI", file: "certificates/azure-ai-certificate.pdf" },
+  { title: "Java Programming for Complete Beginners", issuer: "Udemy · in28Minutes Official · 33.5 hours", date: "27 Mar 2023", mark: "J", file: "certificates/java-certificate.pdf" },
 ];
 

@@ -36,11 +36,11 @@ npm run preview
 
 ## Project content
 
-The home page leads with R. Divya's verified profile headline, an animated monogram illustration, and links to the projects, résumé, and GitHub. About, Skills, and Experience introduce the VIT Software Engineering degree, the SRE & DevOps internship at CBRE, and an interest in MLOps, AI engineering, technology consulting, and product management. Consulting and management are presented as active learning areas.
+The home page leads with R. Divya's verified profile headline, an animated monogram illustration, and links to the projects, résumé, and GitHub. About, Skills, and Experience introduce the VIT Software Engineering degree, production SRE & DevOps work at CBRE, and an interest in MLOps, AI engineering, technology consulting, and product management. Consulting and management are presented as active learning areas.
 
 Three GitHub projects are featured on the home page. A project archive holds the other eight; together they represent all public project repositories on the GitHub profile, excluding this portfolio repository. Each project opens a colorful detail card with its scope, highlights, technology stack, and source repository. The portfolio guide provides quick answers from the page content.
 
-The CBRE card links to CBRE's public technology overview and describes the company context. It does not claim specific internship duties or dates that are not listed in Divya's public profile.
+Experience is split into current CBRE work, Deloitte's Forage simulation, education, and visible certificate rows. The CBRE entry describes IFMHub production operations, SRE troubleshooting, automation/PoC work, and Dataiku MLOps based on Divya's description; no dates, metrics, or technology tools beyond Dataiku are inferred. The company-context link goes to CBRE's public technology overview.
 
 Update project content in `src/data.ts`. Keep descriptions tied to the source repository and include numbers only when the linked project or professional profile supports them.
 

@@ -142,68 +142,130 @@ export function SkillsSection() {
 }
 
 export function ExperienceSection() {
-  const [open, setOpen] = useState(false);
-  const dialogRef = useDialog(open);
   return (
     <section className="experience-section section-shell" id="experience">
       <div className="section-heading" data-reveal>
         <div>
-          <div className="section-kicker"><span>04</span><span>EXPERIENCE & FOUNDATION</span></div>
-          <h2>Learning by<br /><span>shipping.</span></h2>
+          <div className="section-kicker"><span>04</span><span>EXPERIENCE / EDUCATION / LEARNING</span></div>
+          <h2>Work, study,<br /><span>keep growing.</span></h2>
         </div>
-        <p>A current industry internship, applied analytics learning, and the engineering degree behind my work.</p>
+        <p>A clear view of my current role, applied experience, education, and verified certificates.</p>
       </div>
-      <div className="experience-grid">
-        <article className="timeline-card" data-reveal>
-          <span className="micro-label">CURRENT · INDUSTRY EXPERIENCE</span>
-          <div className="timeline-marker" aria-hidden="true"><i /></div>
-          <div className="timeline-card__content">
-            <span className="timeline-meta">SRE & DEVOPS INTERN / CBRE</span>
-            <h3>Technology in the built world.</h3>
-            <p>CBRE combines real-estate expertise with data and enterprise technology. Being part of that environment has deepened my interest in reliable platforms, automation, and how technology supports complex operations.</p>
-            <a className="timeline-company-link" href="https://www.cbre.com/about-us/technology" target="_blank" rel="noreferrer">CBRE technology <ArrowIcon diagonal /></a>
+      <div className="profile-details">
+        <section className="profile-detail-block work-detail-block" aria-labelledby="work-experience-title">
+          <div className="profile-detail-heading" data-reveal>
+            <span className="profile-detail-heading__number">01</span>
+            <div><span className="micro-label">PROFESSIONAL EXPERIENCE</span><h3 id="work-experience-title">Work experience</h3></div>
           </div>
-        </article>
-        <article className="experience-side-stack">
-          <div className="education-panel" data-reveal>
-            <span className="micro-label">EDUCATION</span>
-            <div className="education-orbit" aria-hidden="true">VIT</div>
-            <h3>Integrated M.Tech.</h3>
-            <p>Software Engineering · ’26</p>
-            <span className="education-school">Vellore Institute of Technology · Vellore</span>
-          </div>
-          <div className="timeline-card timeline-card--compact" data-reveal>
-            <span className="micro-label">APPLIED LEARNING · FORAGE</span>
-            <div className="timeline-card__content">
-              <span className="timeline-meta">DELOITTE / DATA ANALYTICS</span>
-              <h3>Data Analytics Job Simulation</h3>
-              <p>Created a Tableau dashboard and used Excel analysis to turn data into clear business conclusions.</p>
+          <article className="work-role-card" data-reveal>
+            <div className="work-role-card__identity">
+              <div className="company-emblem" aria-hidden="true">CBRE</div>
+              <div className="work-role-card__title">
+                <span className="work-role-card__eyebrow"><i /> CURRENT ROLE</span>
+                <h4>SRE & DevOps Intern</h4>
+                <p>CBRE · Production engineering</p>
+              </div>
+              <span className="work-role-card__status">SITE RELIABILITY + DEVOPS</span>
             </div>
+            <div className="work-role-card__detail">
+              <div className="work-company-context">
+                <span className="micro-label">COMPANY CONTEXT</span>
+                <p>CBRE is a commercial real-estate services and investment company. Its technology work combines enterprise platforms and data with real-estate operations, giving the production engineering work below its business context.</p>
+                <a className="timeline-company-link" href="https://www.cbre.com/about-us/technology" target="_blank" rel="noreferrer">CBRE technology overview <ArrowIcon diagonal /></a>
+              </div>
+              <div className="work-role-card__streams">
+                <span className="micro-label">MY PRODUCTION WORK</span>
+                <div className="work-stream-grid">
+                  <article className="work-stream-card">
+                    <span className="work-stream-card__index">01 / IFMHUB</span>
+                    <h5>Production releases & monitoring</h5>
+                    <p>Take changes into the IFMHub production environment, monitor services after release, and follow up on production behavior.</p>
+                  </article>
+                  <article className="work-stream-card">
+                    <span className="work-stream-card__index">02 / SRE</span>
+                    <h5>Platform health & troubleshooting</h5>
+                    <p>Check infrastructure and platform health, investigate service breakages or outages, and troubleshoot issues through to recovery.</p>
+                  </article>
+                  <article className="work-stream-card">
+                    <span className="work-stream-card__index">03 / IMPROVEMENTS</span>
+                    <h5>Automation & proof of concept</h5>
+                    <p>Work on operational automation and proof-of-concept initiatives to improve how the platform is run and supported.</p>
+                  </article>
+                  <article className="work-stream-card work-stream-card--mlops">
+                    <span className="work-stream-card__index">04 / DATAIKU</span>
+                    <h5>Production MLOps</h5>
+                    <p>Work with MLOps workflows in Dataiku in production, coordinating planning and technical discussions with the US team.</p>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section className="profile-detail-block applied-detail-block" aria-labelledby="applied-experience-title">
+          <div className="profile-detail-heading" data-reveal>
+            <span className="profile-detail-heading__number">02</span>
+            <div><span className="micro-label">VIRTUAL JOB SIMULATION</span><h3 id="applied-experience-title">Applied experience</h3></div>
           </div>
-        </article>
-      </div>
-      <div className="credential-peek" data-reveal>
-        <span className="credential-peek__label">ALSO LEARNING</span>
-        <span>Azure AI</span><span>Data Analytics</span><span>Java</span>
-        <button className="text-link" type="button" onClick={() => setOpen(true)} aria-haspopup="dialog">View credentials <ArrowIcon /></button>
-      </div>
-      <dialog
-        className="credentials-dialog"
-        ref={dialogRef}
-        aria-labelledby="credentials-dialog-title"
-        onClose={() => setOpen(false)}
-        onClick={(event) => { if (event.target === dialogRef.current) setOpen(false); }}
-      >
-        <div className="credentials-dialog__panel">
-          <div className="project-dialog__top"><span className="micro-label">CREDENTIALS / LEARNING LOG</span><button className="dialog-close" type="button" onClick={() => setOpen(false)} aria-label="Close credentials">×</button></div>
-          <h2 id="credentials-dialog-title">Learning in<br /><span>public.</span></h2>
-          <div className="credential-list">
-            {certificates.map((certificate, index) => <a className="credential-item" href={basePath + "assets/" + certificate.file} key={certificate.file} target="_blank" rel="noreferrer">
-              <span className="credential-item__number">0{index + 1}</span><span><strong>{certificate.title}</strong><small>{certificate.issuer}</small></span><ArrowIcon diagonal />
-            </a>)}
-          </div>
+          <article className="applied-role-card" data-reveal>
+            <div className="applied-role-card__brand">D<span>.</span></div>
+            <div className="applied-role-card__main">
+              <span className="timeline-meta">DELOITTE × FORAGE · APRIL 2025</span>
+              <h4>Data Analytics Job Simulation</h4>
+              <p>Completed practical tasks in data analysis and forensic technology.</p>
+              <ul>
+                <li>Built a Tableau dashboard to present findings clearly.</li>
+                <li>Used Excel to classify data and draw business conclusions.</li>
+              </ul>
+            </div>
+            <a className="applied-role-card__link" href={basePath + "assets/certificates/deloitte-data-analytics.pdf"} target="_blank" rel="noreferrer" aria-label="Open Deloitte Forage certificate">Certificate <ArrowIcon diagonal /></a>
+          </article>
+        </section>
+
+        <div className="profile-details__lower">
+          <section className="profile-detail-block education-detail-block" aria-labelledby="education-title">
+            <div className="profile-detail-heading" data-reveal>
+              <span className="profile-detail-heading__number">03</span>
+              <div><span className="micro-label">EDUCATION</span><h3 id="education-title">Academic path</h3></div>
+            </div>
+            <div className="education-records">
+              <article className="education-record education-record--primary" data-reveal>
+                <span className="education-record__mark">VIT</span>
+                <div className="education-record__main">
+                  <span className="micro-label">INTEGRATED DUAL DEGREE · 2021—2026</span>
+                  <h4>B.Tech. + M.Tech. in Software Engineering</h4>
+                  <p>Vellore Institute of Technology · Vellore</p>
+                </div>
+                <div className="education-record__score"><strong>8.31</strong><span>CGPA / 10</span></div>
+              </article>
+              <article className="education-record" data-reveal>
+                <span className="education-record__mark education-record__mark--small">12</span>
+                <div className="education-record__main"><span className="micro-label">HIGHER SECONDARY · 2019—2021</span><h4>Sri Vivekananda College</h4><p>Class 12 · Score 930 / 1000</p></div>
+              </article>
+              <article className="education-record" data-reveal>
+                <span className="education-record__mark education-record__mark--small">10</span>
+                <div className="education-record__main"><span className="micro-label">SECONDARY · 2018—2019</span><h4>Camford English High School</h4><p>Class 10 · Score 100</p></div>
+              </article>
+            </div>
+          </section>
+
+          <section className="profile-detail-block certification-detail-block" aria-labelledby="certifications-title">
+            <div className="profile-detail-heading" data-reveal>
+              <span className="profile-detail-heading__number">04</span>
+              <div><span className="micro-label">CERTIFICATES & COURSES</span><h3 id="certifications-title">Learning record</h3></div>
+            </div>
+            <div className="certification-list">
+              {certificates.map((certificate, index) => <a className="certification-row" href={basePath + "assets/" + certificate.file} key={certificate.file} target="_blank" rel="noreferrer" data-reveal>
+                <span className="certification-row__number">0{index + 1}</span>
+                <span className="certification-row__icon" aria-hidden="true">{certificate.mark}</span>
+                <span className="certification-row__copy"><strong>{certificate.title}</strong><small>{certificate.issuer}</small></span>
+                <span className="certification-row__date">{certificate.date}</span>
+                <ArrowIcon diagonal />
+              </a>)}
+            </div>
+          </section>
         </div>
-      </dialog>
+      </div>
     </section>
   );
 }

@@ -22,7 +22,7 @@ function answerFor(question: string, projectCount: number) {
     return "The main toolkit spans Python, React, TypeScript, Node.js, SQL, scikit-learn, XGBoost, Streamlit, and data visualization. Use the Skills section for the complete list.";
   }
   if (query.includes("experience") || query.includes("education") || query.includes("study")) {
-    return "R. Divya studies Integrated B.Tech + M.Tech Software Engineering at VIT and completed Deloitte’s Data Analytics Job Simulation through Forage.";
+    return "R. Divya completed VIT’s Integrated Dual Degree in B.Tech + M.Tech Software Engineering (2021–2026, CGPA 8.31/10) and is an SRE & DevOps Intern at CBRE. The page also lists the Deloitte Data Analytics Job Simulation through Forage.";
   }
   if (query.includes("contact") || query.includes("email") || query.includes("reach")) {
     return "Use the Contact section to email R. Divya or open GitHub and LinkedIn.";
@@ -89,3 +89,4 @@ export function ChatGuide({ projectCount }: ChatGuideProps) {
     </aside>
   );
 }
+
