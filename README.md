@@ -42,6 +42,8 @@ Three GitHub projects are featured on the home page. A project archive holds the
 
 Experience is split into current CBRE work, Deloitte's Forage simulation, education, and visible certificate rows. The CBRE entry describes IFMHub production operations, SRE troubleshooting, automation/PoC work, and Dataiku MLOps based on Divya's description; no dates, metrics, or technology tools beyond Dataiku are inferred. The company-context link goes to CBRE's public technology overview.
 
+Skills are grouped into software engineering, data and AI, computer science, SRE/DevOps/cloud, and consulting/product/project management. Each color-accented card includes a keyboard-accessible field-note popup with a short explanation of that focus area.
+
 Update project content in `src/data.ts`. Keep descriptions tied to the source repository and include numbers only when the linked project or professional profile supports them.
 
 ## GitHub Pages

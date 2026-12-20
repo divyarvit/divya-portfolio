@@ -113,20 +113,26 @@ export function ProjectsSection() {
 }
 
 export function SkillsSection() {
+  const [activeSkillIndex, setActiveSkillIndex] = useState<number | null>(null);
+  const activeSkill = activeSkillIndex === null ? null : skillGroups[activeSkillIndex];
+  const skillDialogRef = useDialog(activeSkill !== null);
+
   return (
     <section className="skills-section section-shell" id="skills">
-      <div className="skills-signal" aria-hidden="true"><span>STACK</span><i /><i /><i /></div>
+      <div className="skills-signal" aria-hidden="true"><span>SKILL CONSTELLATION</span><i /><i /><i /></div>
       <div className="section-heading" data-reveal>
         <div>
           <div className="section-kicker"><span>03</span><span>MY TOOLKIT</span></div>
-          <h2>My skills, in<br /><span>their own orbit.</span></h2>
+          <h2>Engineering,<br /><span>data & reliable systems.</span></h2>
         </div>
-        <p>Five connected areas, from shipping software to exploring where AI and business can meet.</p>
+        <p>Full-stack development, machine learning, AI workflows, and production reliability—grouped by how they fit together.</p>
       </div>
       <div className="skill-orbit-grid" aria-label="Skills grouped by focus area">
         {skillGroups.map((group, index) => <article className={"skill-orbit-card skill-orbit-card--" + index} key={group.label} data-reveal>
+          <span className="skill-orbit-card__ghost" aria-hidden="true">0{index + 1}</span>
           <div className="skill-orbit-card__top"><span>0{index + 1} / {group.label}</span><span className="skill-orbit-card__symbol" aria-hidden="true">{["⌘", "✳", "◉", "↗", "◎"][index]}</span></div>
           <h3>{group.title}</h3>
+          <span className="skill-orbit-card__signal"><i />{group.signal}</span>
           <p>{group.description}</p>
           <div className="skill-clusters">
             {group.clusters.map((cluster) => <div className="skill-cluster" key={cluster.label}>
@@ -134,9 +140,29 @@ export function SkillsSection() {
               <ul className="skill-list">{cluster.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
             </div>)}
           </div>
+          <button className="skill-pop-trigger" type="button" onClick={() => setActiveSkillIndex(index)} aria-haspopup="dialog" aria-label={"Open the " + group.title + " field note"}>
+            <span>Open field note</span><ArrowIcon diagonal />
+          </button>
         </article>)}
       </div>
-      <p className="skills-footnote">Tools reflect my projects and learning; consulting and management are areas I’m actively exploring.</p>
+      <p className="skills-footnote"><span className="skills-footnote__pulse" />Production work at CBRE includes IFMHub reliability and Dataiku MLOps. Consulting and product management are growing focus areas.</p>
+      <dialog
+        className={"skill-pop-dialog skill-pop-dialog--" + (activeSkillIndex ?? 0)}
+        ref={skillDialogRef}
+        aria-labelledby="skill-pop-title"
+        onClose={() => setActiveSkillIndex(null)}
+        onClick={(event) => { if (event.target === skillDialogRef.current) setActiveSkillIndex(null); }}
+      >
+        {activeSkill && <div className="skill-pop-card">
+          <div className="skill-pop-card__top"><span>{activeSkill.popupLabel}</span><button className="dialog-close" type="button" onClick={() => setActiveSkillIndex(null)} aria-label="Close skill field note">×</button></div>
+          <span className="skill-pop-card__orbit" aria-hidden="true">✳</span>
+          <span className="skill-pop-card__index">0{(activeSkillIndex ?? 0) + 1}</span>
+          <span className="skill-pop-card__eyebrow">A CLOSER LOOK</span>
+          <h2 id="skill-pop-title">{activeSkill.title}</h2>
+          <p>{activeSkill.note}</p>
+          <div className="skill-pop-card__footer"><i />{activeSkill.signal}<span>✦</span></div>
+        </div>}
+      </dialog>
     </section>
   );
 }
@@ -147,9 +173,9 @@ export function ExperienceSection() {
       <div className="section-heading" data-reveal>
         <div>
           <div className="section-kicker"><span>04</span><span>EXPERIENCE / EDUCATION / LEARNING</span></div>
-          <h2>Work, study,<br /><span>keep growing.</span></h2>
+          <h2>Application delivery,<br /><span>infrastructure & AI.</span></h2>
         </div>
-        <p>A clear view of my current role, applied experience, education, and verified certificates.</p>
+        <p>At CBRE, I work across application delivery and infrastructure reliability, from IFMHub production releases to automation, proofs of concept, and Dataiku MLOps.</p>
       </div>
       <div className="profile-details">
         <section className="profile-detail-block work-detail-block" aria-labelledby="work-experience-title">
@@ -165,36 +191,42 @@ export function ExperienceSection() {
                 <h4>SRE & DevOps Intern</h4>
                 <p>CBRE · Production engineering</p>
               </div>
-              <span className="work-role-card__status">SITE RELIABILITY + DEVOPS</span>
+              <span className="work-role-card__status">APP DELIVERY + INFRA + MLOPS</span>
             </div>
             <div className="work-role-card__detail">
               <div className="work-company-context">
                 <span className="micro-label">COMPANY CONTEXT</span>
-                <p>CBRE is a commercial real-estate services and investment company. Its technology work combines enterprise platforms and data with real-estate operations, giving the production engineering work below its business context.</p>
+                <p>CBRE is a commercial real-estate services and investment company. Within its enterprise technology environment, I work on production delivery and operational support across IFMHub and Dataiku MLOps.</p>
                 <a className="timeline-company-link" href="https://www.cbre.com/about-us/technology" target="_blank" rel="noreferrer">CBRE technology overview <ArrowIcon diagonal /></a>
               </div>
               <div className="work-role-card__streams">
-                <span className="micro-label">MY PRODUCTION WORK</span>
+                <span className="micro-label">MY PRODUCTION WORK · HOW I OPERATE</span>
+                <ol className="production-loop" aria-label="Production work loop: release, monitor, troubleshoot, improve">
+                  <li className="production-loop__step production-loop__step--release"><span>01</span><strong>Release</strong><i aria-hidden="true">→</i></li>
+                  <li className="production-loop__step production-loop__step--monitor"><span>02</span><strong>Monitor</strong><i aria-hidden="true">→</i></li>
+                  <li className="production-loop__step production-loop__step--troubleshoot"><span>03</span><strong>Troubleshoot</strong><i aria-hidden="true">→</i></li>
+                  <li className="production-loop__step production-loop__step--improve"><span>04</span><strong>Improve</strong></li>
+                </ol>
                 <div className="work-stream-grid">
                   <article className="work-stream-card">
-                    <span className="work-stream-card__index">01 / IFMHUB</span>
-                    <h5>Production releases & monitoring</h5>
-                    <p>Take changes into the IFMHub production environment, monitor services after release, and follow up on production behavior.</p>
+                    <span className="work-stream-card__index">01 / IFMHUB · APPLICATION DELIVERY</span>
+                    <h5>Application releases in production</h5>
+                    <p>Take IFMHub changes into production, monitor service behaviour after release, and follow through on issues found during live operation.</p>
                   </article>
                   <article className="work-stream-card">
-                    <span className="work-stream-card__index">02 / SRE</span>
-                    <h5>Platform health & troubleshooting</h5>
-                    <p>Check infrastructure and platform health, investigate service breakages or outages, and troubleshoot issues through to recovery.</p>
+                    <span className="work-stream-card__index">02 / INFRASTRUCTURE · SRE</span>
+                    <h5>Platform health & incident response</h5>
+                    <p>Check platform and infrastructure health, investigate outages and service breakages, and troubleshoot issues through recovery.</p>
                   </article>
                   <article className="work-stream-card">
-                    <span className="work-stream-card__index">03 / IMPROVEMENTS</span>
-                    <h5>Automation & proof of concept</h5>
-                    <p>Work on operational automation and proof-of-concept initiatives to improve how the platform is run and supported.</p>
+                    <span className="work-stream-card__index">03 / AUTOMATION · ENGINEERING</span>
+                    <h5>Automation development & PoCs</h5>
+                    <p>Work on operational automation and proof-of-concept initiatives to evaluate practical improvements to platform support and production workflows.</p>
                   </article>
                   <article className="work-stream-card work-stream-card--mlops">
-                    <span className="work-stream-card__index">04 / DATAIKU</span>
-                    <h5>Production MLOps</h5>
-                    <p>Work with MLOps workflows in Dataiku in production, coordinating planning and technical discussions with the US team.</p>
+                    <span className="work-stream-card__index">04 / DATAIKU · MLOPS + AI</span>
+                    <h5>Production MLOps workflows</h5>
+                    <p>Work with MLOps workflows running in Dataiku production and coordinate technical discussions, planning, and follow-up with the US team.</p>
                   </article>
                 </div>
               </div>

@@ -19,7 +19,7 @@ function answerFor(question: string, projectCount: number) {
     return `There are ${projectCount} GitHub projects. Start with MediSense Pro, E-commerce AI Agent, or TaskFlow Enterprise, then open the project archive for the rest.`;
   }
   if (query.includes("skill") || query.includes("stack") || query.includes("tech")) {
-    return "The main toolkit spans Python, React, TypeScript, Node.js, SQL, scikit-learn, XGBoost, Streamlit, and data visualization. Use the Skills section for the complete list.";
+    return "The toolkit is grouped into software engineering and full-stack development, data analytics and AI, computer science foundations, SRE and cloud platforms, and consulting and project delivery. Open a skill card for a short field note.";
   }
   if (query.includes("experience") || query.includes("education") || query.includes("study")) {
     return "R. Divya completed VIT’s Integrated Dual Degree in B.Tech + M.Tech Software Engineering (2021–2026, CGPA 8.31/10) and is an SRE & DevOps Intern at CBRE. The page also lists the Deloitte Data Analytics Job Simulation through Forage.";
