@@ -156,22 +156,51 @@ export const projects: Project[] = [
 
 export const skillGroups = [
   {
-    label: "Build",
-    title: "Product engineering",
-    description: "Interfaces, APIs, and the application flow between them.",
-    skills: ["Python", "Java", "JavaScript", "TypeScript", "React", "Node.js", "Express", "Flask", "REST APIs"],
+    label: "Software development",
+    title: "Software development",
+    description: "Interfaces, APIs, and the engineering behind a complete product.",
+    clusters: [
+      { label: "Frontend", skills: ["React", "TypeScript", "JavaScript", "HTML / CSS"] },
+      { label: "Backend", skills: ["Python", "Node.js", "Express", "Flask", "REST APIs"] },
+      { label: "Engineering", skills: ["Java", "Git", "Testing", "Application design"] },
+    ],
   },
   {
-    label: "Reason",
-    title: "AI, ML & data",
-    description: "From preparing data to making model behavior easier to inspect.",
-    skills: ["scikit-learn", "XGBoost", "Pandas", "NumPy", "SHAP", "TF-IDF", "Streamlit", "Plotly", "Gemini", "Groq / Llama"],
+    label: "Data & AI",
+    title: "Data & AI",
+    description: "Building with data and learning to bring AI into useful experiences.",
+    clusters: [
+      { label: "Machine learning", skills: ["scikit-learn", "XGBoost", "SHAP", "TF-IDF"] },
+      { label: "Data & apps", skills: ["Pandas", "NumPy", "Streamlit", "Plotly"] },
+      { label: "Generative AI", skills: ["Gemini", "Groq / Llama", "Azure AI"] },
+    ],
   },
   {
-    label: "Connect",
-    title: "Systems & analytics",
-    description: "Storage, realtime features, dashboards, and delivery tools.",
-    skills: ["MySQL", "PostgreSQL", "MongoDB", "Redis", "Socket.io", "JWT", "Docker", "GitHub Actions", "Power BI", "Tableau", "Excel", "Azure AI"],
+    label: "Computer science",
+    title: "Computer science",
+    description: "Core concepts and data foundations used across my software projects.",
+    clusters: [
+      { label: "Foundations", skills: ["Data structures & algorithms", "OOP", "Problem solving"] },
+      { label: "Databases & systems", skills: ["DBMS", "SQL", "MySQL", "PostgreSQL", "MongoDB", "Redis"] },
+    ],
+  },
+  {
+    label: "DevOps & SRE",
+    title: "DevOps & SRE",
+    description: "Exploring reliable delivery, automation, and the systems behind software.",
+    clusters: [
+      { label: "Tools", skills: ["Docker", "GitHub Actions", "Git", "CI / CD"] },
+      { label: "Areas of focus", skills: ["Reliability", "Automation", "Observability", "Service operations"] },
+    ],
+  },
+  {
+    label: "Consulting & management",
+    title: "Consulting & management",
+    description: "Growing the skills to connect technical choices with user and business needs.",
+    clusters: [
+      { label: "Exploring", skills: ["Technology consulting", "Product management", "Requirements framing"] },
+      { label: "Ways of working", skills: ["Data-informed decisions", "Communication", "Collaboration"] },
+    ],
   },
 ];
 
@@ -181,3 +210,4 @@ export const certificates = [
   { title: "Data Analytics Job Simulation", issuer: "Deloitte · Forage", file: "certificates/deloitte-data-analytics.pdf" },
   { title: "Java Programming", issuer: "Java certification", file: "certificates/java-certificate.pdf" },
 ];
+

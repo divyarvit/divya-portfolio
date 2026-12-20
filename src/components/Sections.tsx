@@ -3,7 +3,7 @@ import { certificates, projects, skillGroups } from "../data";
 import { ArrowIcon } from "./ArrowIcon";
 import { ProjectCard } from "./ProjectCard";
 
-const linkedInUrl = "https://www.linkedin.com/in/r-divya-8a9a03357/";
+const linkedInUrl = "https://www.linkedin.com/in/divya-r-software-engineer/";
 const emailAddress = "rdivyavit2003@gmail.com";
 const basePath = import.meta.env.BASE_URL;
 
@@ -26,21 +26,33 @@ export function AboutSection() {
         <span className="about-stamp__text">CURIOUS<br />BY DESIGN<span>✳</span></span>
       </div>
       <div className="intro-grid">
-        <h2 data-reveal>I turn big ideas into <span>useful things.</span></h2>
+        <h2 data-reveal>Engineering with <span>curiosity.</span></h2>
         <div className="intro-copy" data-reveal>
           <p>
-            I’m R. Divya, an integrated Software Engineering student at VIT. I like building across AI, data, and full-stack product work.
+            I’m R. Divya, an Integrated M.Tech. Software Engineering graduate from VIT Vellore, with an interest in the space where software, data, and people meet.
           </p>
           <p>
-            I bring the model, backend, and interface together so the result feels clear and practical to use.
+            I enjoy learning by building, connecting the technical details to the bigger product or business need, and making complex ideas easier to use.
           </p>
           <a className="text-link" href={linkedInUrl} target="_blank" rel="noreferrer">More on LinkedIn <ArrowIcon diagonal /></a>
         </div>
       </div>
-      <div className="about-signal-row" data-reveal>
-        <span><b>11</b> public GitHub builds</span>
-        <span><b>05</b> health-screening flows</span>
-        <span><b>03</b> connected disciplines</span>
+      <div className="about-card-grid" data-reveal>
+        <article className="about-card about-card--education">
+          <span className="about-card__index">01 / EDUCATION</span><span className="about-card__icon">VIT</span>
+          <h3>Software engineering, end to end.</h3>
+          <p>Integrated M.Tech. in Software Engineering · Vellore Institute of Technology · Class of ’26.</p>
+        </article>
+        <article className="about-card about-card--work">
+          <span className="about-card__index">02 / INDUSTRY</span><span className="about-card__icon">↗</span>
+          <h3>Reliability meets real-world systems.</h3>
+          <p>Currently an SRE & DevOps Intern at CBRE, learning in a global business where technology supports real-estate operations.</p>
+        </article>
+        <article className="about-card about-card--curiosity">
+          <span className="about-card__index">03 / WHAT’S NEXT</span><span className="about-card__icon">✳</span>
+          <h3>Curious about what AI makes possible.</h3>
+          <p>Exploring MLOps and AI engineering, while growing toward technology consulting, product thinking, and management.</p>
+        </article>
       </div>
     </section>
   );
@@ -101,43 +113,30 @@ export function ProjectsSection() {
 }
 
 export function SkillsSection() {
-  const [open, setOpen] = useState(false);
-  const dialogRef = useDialog(open);
-  const highlights = ["Python", "React", "TypeScript", "Node.js", "SQL", "scikit-learn", "XGBoost", "PostgreSQL", "Streamlit", "Power BI"];
   return (
     <section className="skills-section section-shell" id="skills">
       <div className="skills-signal" aria-hidden="true"><span>STACK</span><i /><i /><i /></div>
       <div className="section-heading" data-reveal>
         <div>
           <div className="section-kicker"><span>03</span><span>MY TOOLKIT</span></div>
-          <h2>Enough range<br />to <span>connect the dots.</span></h2>
+          <h2>My skills, in<br /><span>their own orbit.</span></h2>
         </div>
-        <p>Product engineering meets AI, machine learning, and analytics.</p>
+        <p>Five connected areas, from shipping software to exploring where AI and business can meet.</p>
       </div>
-      <div className="skills-quick-list" data-reveal aria-label="Selected skills">
-        {highlights.map((skill, index) => <span className={"quick-skill quick-skill--" + (index % 3)} key={skill}>{skill}</span>)}
-        <button className="quick-skill quick-skill--more" type="button" onClick={() => setOpen(true)} aria-haspopup="dialog">+ full toolkit <ArrowIcon /></button>
-      </div>
-      <dialog
-        className="skills-dialog"
-        ref={dialogRef}
-        aria-labelledby="skills-dialog-title"
-        onClose={() => setOpen(false)}
-        onClick={(event) => { if (event.target === dialogRef.current) setOpen(false); }}
-      >
-        <div className="skills-dialog__panel">
-          <div className="project-dialog__top"><span className="micro-label">TOOLKIT / USED ACROSS PROJECTS</span><button className="dialog-close" type="button" onClick={() => setOpen(false)} aria-label="Close toolkit">×</button></div>
-          <h2 id="skills-dialog-title">Skills I put<br /><span>to work.</span></h2>
-          <div className="toolkit-groups">
-            {skillGroups.map((group, index) => <section className={"toolkit-group toolkit-group--" + index} key={group.label}>
-              <span className="toolkit-group__label">0{index + 1} / {group.label}</span>
-              <h3>{group.title}</h3>
-              <ul className="skill-list">{group.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
-            </section>)}
+      <div className="skill-orbit-grid" aria-label="Skills grouped by focus area">
+        {skillGroups.map((group, index) => <article className={"skill-orbit-card skill-orbit-card--" + index} key={group.label} data-reveal>
+          <div className="skill-orbit-card__top"><span>0{index + 1} / {group.label}</span><span className="skill-orbit-card__symbol" aria-hidden="true">{["⌘", "✳", "◉", "↗", "◎"][index]}</span></div>
+          <h3>{group.title}</h3>
+          <p>{group.description}</p>
+          <div className="skill-clusters">
+            {group.clusters.map((cluster) => <div className="skill-cluster" key={cluster.label}>
+              <span>{cluster.label}</span>
+              <ul className="skill-list">{cluster.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
+            </div>)}
           </div>
-          <p className="skills-footnote">Grouped from the technologies visible in my projects, profile, and learning credentials.</p>
-        </div>
-      </dialog>
+        </article>)}
+      </div>
+      <p className="skills-footnote">Tools reflect my projects and learning; consulting and management are areas I’m actively exploring.</p>
     </section>
   );
 }
@@ -152,25 +151,35 @@ export function ExperienceSection() {
           <div className="section-kicker"><span>04</span><span>EXPERIENCE & FOUNDATION</span></div>
           <h2>Learning by<br /><span>shipping.</span></h2>
         </div>
-        <p>Professional simulation, engineering study, and hands-on builds.</p>
+        <p>A current industry internship, applied analytics learning, and the engineering degree behind my work.</p>
       </div>
       <div className="experience-grid">
         <article className="timeline-card" data-reveal>
-          <span className="micro-label">JOB SIMULATION · FORAGE</span>
+          <span className="micro-label">CURRENT · INDUSTRY EXPERIENCE</span>
           <div className="timeline-marker" aria-hidden="true"><i /></div>
           <div className="timeline-card__content">
-            <span className="timeline-meta">DELOITTE / DATA ANALYTICS</span>
-            <h3>Data Analytics Job Simulation</h3>
-            <p>Created a Tableau dashboard and used Excel analysis to turn data into clear business conclusions.</p>
-            <span className="simulation-note">Virtual experience · Forage</span>
+            <span className="timeline-meta">SRE & DEVOPS INTERN / CBRE</span>
+            <h3>Technology in the built world.</h3>
+            <p>CBRE combines real-estate expertise with data and enterprise technology. Being part of that environment has deepened my interest in reliable platforms, automation, and how technology supports complex operations.</p>
+            <a className="timeline-company-link" href="https://www.cbre.com/about-us/technology" target="_blank" rel="noreferrer">CBRE technology <ArrowIcon diagonal /></a>
           </div>
         </article>
-        <article className="education-panel" data-reveal>
-          <span className="micro-label">EDUCATION</span>
-          <div className="education-orbit" aria-hidden="true">VIT</div>
-          <h3>Integrated B.Tech + M.Tech</h3>
-          <p>Software Engineering</p>
-          <span className="education-school">Vellore Institute of Technology · Vellore</span>
+        <article className="experience-side-stack">
+          <div className="education-panel" data-reveal>
+            <span className="micro-label">EDUCATION</span>
+            <div className="education-orbit" aria-hidden="true">VIT</div>
+            <h3>Integrated M.Tech.</h3>
+            <p>Software Engineering · ’26</p>
+            <span className="education-school">Vellore Institute of Technology · Vellore</span>
+          </div>
+          <div className="timeline-card timeline-card--compact" data-reveal>
+            <span className="micro-label">APPLIED LEARNING · FORAGE</span>
+            <div className="timeline-card__content">
+              <span className="timeline-meta">DELOITTE / DATA ANALYTICS</span>
+              <h3>Data Analytics Job Simulation</h3>
+              <p>Created a Tableau dashboard and used Excel analysis to turn data into clear business conclusions.</p>
+            </div>
+          </div>
         </article>
       </div>
       <div className="credential-peek" data-reveal>
@@ -206,11 +215,13 @@ export function ContactSection() {
         <span className="contact-orbit contact-orbit--one" /><span className="contact-orbit contact-orbit--two" />
         <span className="contact-spark contact-spark--one">✳</span><span className="contact-spark contact-spark--two">✦</span>
         <span className="contact-core">LET’S<br />MAKE</span>
+        <span className="contact-float contact-float--one">IDEA → BUILD</span>
+        <span className="contact-float contact-float--two">AI · SYSTEMS · PEOPLE</span>
       </div>
       <div className="contact-copy" data-reveal>
         <div className="section-kicker"><span>05</span><span>OPEN CHANNEL</span></div>
         <h2>Let’s build<br />something <span>useful.</span></h2>
-        <p>Open to software engineering, AI/ML, and data opportunities.</p>
+        <p>Open to software engineering, SRE & DevOps, AI/ML, and data opportunities. Have a thoughtful problem to solve? I’d love to hear about it.</p>
         <a className="button button--primary" href={"mailto:" + emailAddress}>Say hello <ArrowIcon diagonal /></a>
         <div className="contact-links">
           <a href={linkedInUrl} target="_blank" rel="noreferrer">LinkedIn <ArrowIcon diagonal /></a>
@@ -221,3 +232,4 @@ export function ContactSection() {
     </section>
   );
 }
+
