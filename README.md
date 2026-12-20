@@ -1,6 +1,6 @@
 # R. Divya — Portfolio
 
-A responsive portfolio built with React, TypeScript, and Vite. Signal Studio gives the site a bold dark canvas, electric lime and violet accents, a connected AI/data visual, and restrained motion.
+A responsive portfolio built with React, TypeScript, and Vite. Signal Studio pairs a bold dark canvas with electric lime, violet, and cyan accents, animated system visuals, and compact project storytelling.
 
 ## Run locally
 
@@ -28,7 +28,7 @@ npm run preview
 ## Project layout
 
 - `src/App.tsx` composes the page sections and project filters.
-- `src/components/` contains the reusable navigation, sections, project cards, accessible project detail dialogs, and visual sketches.
+- `src/components/` contains the navigation, sections, project cards, accessible detail dialogs, portfolio chat guide, and visual sketches.
 - `src/data.ts` is the single source for the 11 GitHub projects, skill groups, and credentials.
 - `src/styles.css` contains the design tokens, responsive layouts, and motion details.
 - `public/assets/` contains the résumé and certificate PDFs.
@@ -36,7 +36,7 @@ npm run preview
 
 ## Project content
 
-The Projects section includes every public project repository on the GitHub profile, excluding this portfolio repository. Four case studies appear first; the remaining builds are grouped below. Each project opens a detail panel with its scope, implementation notes, technology stack, and source repository.
+The home page leads with three featured GitHub projects. A project archive holds the other eight; together they represent all public project repositories on the GitHub profile, excluding this portfolio repository. Each project opens a colorful detail card with its scope, highlights, technology stack, and source repository. The portfolio guide provides quick answers from the page content.
 
 Update project content in `src/data.ts`. Keep descriptions tied to the source repository and include numbers only when the linked project or professional profile supports them.
 

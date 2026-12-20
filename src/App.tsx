@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { projects } from "./data";
 import { HeroSection } from "./components/HeroSection";
 import { SiteHeader } from "./components/SiteHeader";
@@ -9,23 +9,16 @@ import {
   ExperienceSection,
   ProjectsSection,
   SkillsSection,
-  type ProjectFilter,
 } from "./components/Sections";
+import { ChatGuide } from "./components/ChatGuide";
 
-const filters: ProjectFilter[] = ["All", "AI", "ML", "Full-stack", "Backend"];
 type Theme = "dark" | "light";
 
 function App() {
-  const [activeFilter, setActiveFilter] = useState<ProjectFilter>("All");
   const [theme, setTheme] = useState<Theme>(() => {
     if (typeof window === "undefined") return "dark";
     return window.localStorage.getItem("rdivya-portfolio-theme") === "light" ? "light" : "dark";
   });
-
-  const visibleProjects = useMemo(
-    () => activeFilter === "All" ? projects : projects.filter((project) => project.category === activeFilter),
-    [activeFilter],
-  );
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -58,7 +51,7 @@ function App() {
       window.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", updateProgress);
     };
-  }, [activeFilter]);
+  }, []);
 
   return (
     <>
@@ -68,18 +61,13 @@ function App() {
       <main id="main-content">
         <HeroSection />
         <AboutSection />
-        <ProjectsSection
-          activeFilter={activeFilter}
-          filters={filters}
-          totalProjectCount={projects.length}
-          projects={visibleProjects}
-          onFilterChange={setActiveFilter}
-        />
+        <ProjectsSection />
         <SkillsSection />
         <ExperienceSection />
         <ContactSection />
       </main>
       <SiteFooter />
+      <ChatGuide projectCount={projects.length} />
     </>
   );
 }

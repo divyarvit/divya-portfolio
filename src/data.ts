@@ -54,7 +54,6 @@ export const projects: Project[] = [
     stack: ["Python", "XGBoost", "scikit-learn", "SHAP", "Streamlit"],
     repository: "https://github.com/divyarvit/churnguard-ai",
     visual: "model",
-    featured: true,
   },
   {
     number: "04",

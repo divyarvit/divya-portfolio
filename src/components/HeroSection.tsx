@@ -7,10 +7,11 @@ export function HeroSection() {
   return (
     <section className="hero section-shell" id="top">
       <div className="hero-copy">
-        <p className="eyebrow"><span className="status-light" /> SOFTWARE ENGINEERING STUDENT · AI/ML · FULL STACK</p>
-        <h1>Build with<br />a <span className="headline-accent">signal.</span></h1>
+        <p className="eyebrow"><span className="status-light" /> HEY, I’M R. DIVYA</p>
+        <h1>R. Divya<span className="headline-accent">.</span></h1>
+        <p className="hero-role">Software Engineering Student <span>·</span> AI & Full-stack Developer</p>
         <p className="hero-intro">
-          I’m R. Divya — building AI-enabled data products and full-stack systems that turn complex workflows into clear action.
+          I build AI-enabled products, data tools, and full-stack systems that make complex work easier to understand and use.
         </p>
         <div className="hero-actions">
           <a className="button button--primary" href="#projects">View projects <ArrowIcon /></a>
@@ -19,10 +20,25 @@ export function HeroSection() {
         </div>
         <div className="hero-meta">
           <span><i className="meta-line" /> VIT · SOFTWARE ENGINEERING</span>
-          <span>11 PUBLIC BUILDS · OPEN TO OPPORTUNITIES</span>
+          <span>AI / ML · FULL STACK · DATA</span>
         </div>
       </div>
-      <div className="hero-art" data-reveal><SystemMap /></div>
+      <div className="hero-art" data-reveal>
+        <SystemMap />
+        <div className="hero-float hero-float--builds">
+          <span className="hero-float__label">OPEN SOURCE</span>
+          <strong>11</strong>
+          <small>GitHub projects</small>
+        </div>
+        <div className="hero-float hero-float--health">
+          <span className="hero-float__pulse" />
+          <div><strong>5</strong><small>health screening flows</small></div>
+          <span className="hero-float__spark">✳</span>
+        </div>
+        <div className="hero-float hero-float--stack">
+          <span>PYTHON</span><span>AI / ML</span><span>REACT</span>
+        </div>
+      </div>
       <a className="scroll-cue" href="#about"><span className="scroll-cue__line" /> SCROLL TO EXPLORE</a>
       <span className="hero-index">PORTFOLIO / 2026—27</span>
     </section>

@@ -5,9 +5,10 @@ import { VisualSketch } from "./VisualSketch";
 
 interface ProjectCardProps {
   project: Project;
+  reveal?: boolean;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, reveal = true }: ProjectCardProps) {
   const [isOpen, setIsOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = "project-dialog-title-" + project.number;
@@ -20,7 +21,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   }, [isOpen]);
 
   return (
-    <article className={"project-card project-card--" + project.visual + (project.featured ? " project-card--featured" : " project-card--compact")} data-reveal>
+    <article className={"project-card project-card--" + project.visual + (project.featured ? " project-card--featured" : " project-card--compact")} data-reveal={reveal ? "" : undefined}>
       {project.featured && <div className="project-card__visual">
         <VisualSketch kind={project.visual} />
         <span className="visual-caption">INTERFACE STUDY · PROJECT CONCEPT</span>
@@ -35,7 +36,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </ul>}
         <div className="project-card__actions">
           <button className="text-link project-open" type="button" onClick={() => setIsOpen(true)} aria-haspopup="dialog">
-            Open case study <ArrowIcon />
+            Open project card <ArrowIcon />
           </button>
           {!project.featured && <a className="text-link project-source" href={project.repository} target="_blank" rel="noreferrer" aria-label={"Open " + project.name + " repository on GitHub"}>
             Source <ArrowIcon diagonal />
@@ -52,12 +53,17 @@ export function ProjectCard({ project }: ProjectCardProps) {
         }}
       >
         <div className="project-dialog__panel">
-          <div className="project-dialog__top">
-            <span className="micro-label">PROJECT FILE / {project.number}</span>
-            <button className="dialog-close" type="button" onClick={() => setIsOpen(false)} aria-label="Close project details">×</button>
+          <div className={"project-dialog__hero project-dialog__hero--" + project.visual}>
+            <div className="project-dialog__top">
+              <span className="micro-label">PROJECT CARD / {project.number}</span>
+              <button className="dialog-close" type="button" onClick={() => setIsOpen(false)} aria-label="Close project details">×</button>
+            </div>
+            <div className="project-dialog__hero-copy">
+              <span className="dialog-eyebrow">{project.eyebrow}</span>
+              <h2 id={titleId}>{project.name}</h2>
+            </div>
+            <div className="project-dialog__hero-orb" aria-hidden="true"><span>{project.category}</span><strong>{project.number}</strong><i>✳</i></div>
           </div>
-          <span className="dialog-eyebrow">{project.eyebrow}</span>
-          <h2 id={titleId}>{project.name}</h2>
           <p className="dialog-summary">{project.summary}</p>
           <div className="dialog-detail">
             <span>WHAT I BUILT</span>
